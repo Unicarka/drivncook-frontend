@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Achats - DRIV'N COOK</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-link.logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        
+        .nav-link.logout:hover {
+            background: #c0392b;
+        }
+
+        .products-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .product-item label {
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .quantity-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .quantity-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+        }
+
+        .total-price {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+        }
+
+        .no-purchases {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .no-purchases-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .no-purchases p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .no-purchases p:first-of-type {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="DRIV'N COOK" class="logo">
+                <span class="logo-text">DRIV'N COOK</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="camions.html" class="nav-link">Camions</a>
+                </li>
+                <li class="nav-item">
+                    <a href="achats.html" class="nav-link active">Achats</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ventes.html" class="nav-link">Ventes</a>
+                </li>
+                <li class="nav-item user-menu">
+                    <a id="profileLink" href="profile.html" class="nav-link profile">Mon profil</a>
+                </li>
+                <li class="nav-item">
+                    <button id="logoutBtn" class="nav-link logout">Déconnexion</button>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Gestion des Achats</h1>
+            <p class="page-subtitle">Centralisez vos commandes d'approvisionnement et suivez vos stocks</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="achats-page">
+        <div class="container">
+            <!-- New Purchase Form -->
+            <div class="form-container">
+                <h2 class="table-title mb-20">Nouvelle Commande</h2>
+                <form id="newPurchaseForm">
+                    <div class="form-group">
+                        <label for="franchise" class="form-label">Entrepôt de commande</label>
+                        <select id="franchise" class="form-select" required>
+                            <option value="">Sélectionner votre entrepôt</option>
+                            <option value="1">🏢 Entrepôt NORD - Saint Denis</option>
+                            <option value="2">🏢 Entrepôt SUD - Ivry</option>
+                            <option value="3">🏢 Entrepôt OUEST - Nanterre</option>
+                            <option value="4">🏢 Entrepôt EST - Pantin</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Produits à commander</label>
+                        <div class="products-selection">
+                            <div class="product-item">
+                                <label>🍔 Burger (10€)</label>
+                                <input type="number" id="quantity-burger" class="form-input quantity-input" placeholder="0" min="0" data-product-id="1" data-price="10">
+                            </div>
+                            <div class="product-item">
+                                <label>🍕 Pizza (10€)</label>
+                                <input type="number" id="quantity-pizza" class="form-input quantity-input" placeholder="0" min="0" data-product-id="2" data-price="10">
+                            </div>
+                            <div class="product-item">
+                                <label>🌮 Tacos (10€)</label>
+                                <input type="number" id="quantity-tacos" class="form-input quantity-input" placeholder="0" min="0" data-product-id="3" data-price="10">
+                            </div>
+                            <div class="product-item">
+                                <label>🥗 Salad (10€)</label>
+                                <input type="number" id="quantity-salad" class="form-input quantity-input" placeholder="0" min="0" data-product-id="4" data-price="10">
+                            </div>
+                            <div class="product-item">
+                                <label>🥤 Soda (3€)</label>
+                                <input type="number" id="quantity-soda" class="form-input quantity-input" placeholder="0" min="0" data-product-id="5" data-price="3">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deliveryDate" class="form-label">Date de livraison souhaitée</label>
+                        <input type="date" id="deliveryDate" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes" class="form-label">Notes</label>
+                        <textarea id="notes" class="form-input" rows="3" placeholder="Informations supplémentaires..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div class="total-price">
+                            <strong>Prix total : <span id="totalPrice">0€</span></strong>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Commander</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Purchases Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Historique des Commandes</h2>
+                </div>
+                <div id="purchasesTable">
+                    <div class="no-purchases">
+                        <div class="no-purchases-icon">📦</div>
+                        <p>Aucune commande effectuée pour le moment</p>
+                        <p>Commencez par créer votre première commande ci-dessus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dynamic-content.js"></script>
+    <script src="js/route-guard.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialisation de la page des achats
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Calcul du prix total en temps réel
+            function calculateTotalPrice() {
+                const quantityInputs = document.querySelectorAll('.quantity-input');
+                let total = 0;
+                
+                quantityInputs.forEach(input => {
+                    const quantity = parseInt(input.value) || 0;
+                    const price = parseInt(input.getAttribute('data-price')) || 0;
+                    total += quantity * price;
+                });
+                
+                document.getElementById('totalPrice').textContent = total + '€';
+            }
+            
+            // Ajouter les event listeners pour tous les champs de quantité
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            quantityInputs.forEach(input => {
+                input.addEventListener('input', calculateTotalPrice);
+            });
+
+            // Gestion de la soumission du formulaire d'achat
+            const newPurchaseForm = document.getElementById('newPurchaseForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (newPurchaseForm) {
+                newPurchaseForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Désactiver le bouton pendant la soumission
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = '⏳ Création de la commande...';
+                    
+                    try {
+                        // Récupérer les données du formulaire
+                        const products = [];
+                        quantityInputs.forEach(input => {
+                            const quantity = parseInt(input.value) || 0;
+                            if (quantity > 0) {
+                                products.push({
+                                    id: parseInt(input.getAttribute('data-product-id')),
+                                    quantity: quantity
+                                });
+                            }
+                        });
+                        
+                        // Vérifier qu'au moins un produit est sélectionné
+                        if (products.length === 0) {
+                            alert('❌ Veuillez sélectionner au moins un produit à commander');
+                            return;
+                        }
+                        
+                        // Vérifier que l'entrepôt est sélectionné
+                        const warehouse = document.getElementById('franchise').value;
+                        if (!warehouse) {
+                            alert('❌ Veuillez sélectionner un entrepôt');
+                            return;
+                        }
+                        
+                        // Vérifier que la date de livraison est sélectionnée
+                        const deliveryDate = document.getElementById('deliveryDate').value;
+                        if (!deliveryDate) {
+                            alert('❌ Veuillez sélectionner une date de livraison');
+                            return;
+                        }
+                        
+                        // Récupérer le token d'authentification
+                        const token = localStorage.getItem('authToken');
+                        console.log('Token récupéré:', token ? 'Token trouvé' : 'Aucun token');
+                        
+                        if (!token) {
+                            alert('❌ Vous devez être connecté pour commander');
+                            return;
+                        }
+                        
+                        console.log('Envoi de la commande avec token:', token.substring(0, 20) + '...');
+                        
+                        // Envoyer la commande au backend
+                        const response = await fetch('http://localhost:8000/food/buy', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ products })
+                        });
+                        
+                        if (response.ok) {
+                            const data = await response.json();
+                            if (data.checkoutUrl) {
+                                // Redirection vers Stripe pour le paiement
+                                window.location.href = data.checkoutUrl;
+                            } else {
+                                alert('❌ Erreur : Aucun lien de paiement reçu du serveur');
+                            }
+                        } else {
+                            const errorData = await response.json();
+                            alert('❌ Erreur : ' + (errorData.error || 'Erreur lors de la création de la commande'));
+                        }
+                        
+                    } catch (error) {
+                        console.error('Erreur lors de la commande:', error);
+                        alert('❌ Erreur de connexion. Vérifiez que le serveur backend est démarré.');
+                    } finally {
+                        // Réactiver le bouton
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Commander';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html> 

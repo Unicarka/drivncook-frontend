@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Profil - DRIV'N COOK</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        .nav-link.logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        .nav-link.logout:hover { background: #c0392b; }
+
+        /* Header de page harmonisé avec le site */
+        .page-header { margin-top: 48px; }
+
+        .profile-page { padding: 30px 0 50px; }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .profile-col { grid-column: span 6; }
+        @media (max-width: 1024px) { .profile-col { grid-column: span 12; } }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .card h2 { margin: 0 0 12px 0; color: #1f2937; font-size: 1.25rem; }
+        .card .muted { color: #64748b; font-size: 0.95rem; margin-top: 4px; }
+
+        .profile-field { margin-bottom: 14px; }
+        .profile-label { color: #475569; font-weight: 600; margin-bottom: 6px; display: block; }
+        .profile-value {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; margin-bottom: 6px; font-weight: 600; color: #1f2937; }
+        .form-input {
+            width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px;
+            font-size: 1rem; box-sizing: border-box;
+        }
+        .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5a6fd8; }
+
+        .note { font-size: 0.9rem; color: #64748b; margin-top: 8px; }
+        .msg { margin-top: 12px; font-size: 0.95rem; }
+        .msg-success { color: #166534; }
+        .msg-error { color: #b91c1c; }
+
+        /* Petit avatar rond avec initiales */
+        .profile-header {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 12px;
+        }
+        .avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: #e0e7ff; color: #3730a3; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid #c7d2fe;
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="DRIV'N COOK" class="logo" />
+                <span class="logo-text">DRIV'N COOK</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="camions.html" class="nav-link">Camions</a></li>
+                <li class="nav-item"><a href="achats.html" class="nav-link">Achats</a></li>
+                <li class="nav-item"><a href="ventes.html" class="nav-link">Ventes</a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link active">Mon profil</a></li>
+                <li class="nav-item"><button id="logoutBtn" class="nav-link logout">Déconnexion</button></li>
+            </ul>
+            <div class="nav-toggle"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <!-- En-tête de page réutilisant les styles globaux -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Mon Profil</h1>
+            <p class="page-subtitle">Consultez vos informations et mettez à jour votre mot de passe</p>
+        </div>
+    </section>
+
+    <section class="profile-page">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Infos profil -->
+                <div class="card profile-col">
+                    <div class="profile-header">
+                        <div id="profileAvatar" class="avatar">U</div>
+                        <div>
+                            <h2 style="margin:0;">Mes informations</h2>
+                            <div class="muted">Détails du compte</div>
+                        </div>
+                    </div>
+                    <div class="profile-field">
+                        <span class="profile-label">Nom</span>
+                        <div id="profileName" class="profile-value">-</div>
+                    </div>
+                    <div class="profile-field">
+                        <span class="profile-label">Email</span>
+                        <div id="profileEmail" class="profile-value">-</div>
+                    </div>
+                    <p class="muted">Ces informations proviennent de votre session. Contactez l'admin pour modifier l'email ou le nom si nécessaire.</p>
+                </div>
+
+                <!-- Changer mot de passe -->
+                <div class="card profile-col">
+                    <h2>Modifier mon mot de passe</h2>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+                            <input type="password" id="newPassword" class="form-input" minlength="6" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Confirmer le nouveau mot de passe</label>
+                            <input type="password" id="confirmPassword" class="form-input" minlength="6" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="pwdSubmit">Mettre à jour</button>
+                        <div id="pwdMessage" class="msg"></div>
+                        <p class="note">Le mot de passe doit contenir au moins 6 caractères.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/route-guard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Renseigner infos profil depuis le localStorage
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const nameEl = document.getElementById('profileName');
+            const emailEl = document.getElementById('profileEmail');
+            const avatarEl = document.getElementById('profileAvatar');
+            if (user) {
+                if (nameEl) nameEl.textContent = user.name || '-';
+                if (emailEl) emailEl.textContent = user.email || '-';
+                if (avatarEl) {
+                    const initials = (user.name || user.email || 'U').trim().split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+                    avatarEl.textContent = initials || 'U';
+                }
+            }
+
+            // Gestion changement de mot de passe
+            const form = document.getElementById('passwordForm');
+            const msgEl = document.getElementById('pwdMessage');
+            const submitBtn = document.getElementById('pwdSubmit');
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                msgEl.textContent = '';
+
+                const newPwd = document.getElementById('newPassword').value;
+                const confirmPwd = document.getElementById('confirmPassword').value;
+                if (newPwd !== confirmPwd) {
+                    msgEl.textContent = 'Les mots de passe ne correspondent pas';
+                    msgEl.className = 'msg msg-error';
+                    return;
+                }
+                if (!user || !user.id) {
+                    msgEl.textContent = 'Session invalide. Veuillez vous reconnecter.';
+                    msgEl.className = 'msg msg-error';
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Mise à jour...';
+                try {
+                    const res = await fetch(`http://localhost:8000/users/${user.id}` , {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password: newPwd })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok) {
+                        msgEl.textContent = 'Mot de passe mis à jour avec succès';
+                        msgEl.className = 'msg msg-success';
+                        form.reset();
+                    } else {
+                        msgEl.textContent = data.message || 'Erreur lors de la mise à jour du mot de passe';
+                        msgEl.className = 'msg msg-error';
+                    }
+                } catch (err) {
+                    msgEl.textContent = 'Erreur de communication avec le serveur';
+                    msgEl.className = 'msg msg-error';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Mettre à jour';
+                }
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+<!-- Page profil: accessible si connecté (guard). On n'utilise pas le token ici, on met juste à jour le mot de passe via l'API. -->
+</html>
+
+

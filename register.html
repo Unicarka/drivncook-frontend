@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir Franchisé - DRIV'N COOK</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .register-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .logo {
+            margin-bottom: 30px;
+        }
+        
+        .logo img {
+            height: 60px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Styles pour la section licence */
+        .license-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .price-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .error {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .success {
+            color: #27ae60;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <img src="assets/logo.svg" alt="DRIV'N COOK">
+        </div>
+        
+        <h1>Devenir Franchisé DRIV'N COOK</h1>
+        <p class="subtitle">Rejoignez le réseau de food trucks le plus innovant de France</p>
+        <div class="license-info">
+            <div class="price">50 000€</div>
+            <p class="price-description">Licence exclusive (paiement unique)</p>
+        </div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Nom d'utilisateur *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe *</label>
+                <input type="password" id="password" name="password" required minlength="6">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirmer le mot de passe *</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6">
+            </div>
+            
+            <button type="submit" class="btn" id="submitBtn">Créer mon compte et procéder au paiement</button>
+            
+            <div id="message"></div>
+        </form>
+
+        <button type="button" class="btn btn-secondary" onclick="window.location.href='login.html'">
+            Retour à la connexion
+        </button>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('message');
+            
+            // Validation des mots de passe
+            if (password !== confirmPassword) {
+                messageDiv.innerHTML = '<div class="error">Les mots de passe ne correspondent pas</div>';
+                return;
+            }
+            
+            if (password.length < 6) {
+                messageDiv.innerHTML = '<div class="error">Le mot de passe doit contenir au moins 6 caractères</div>';
+                return;
+            }
+            
+            // Désactiver le bouton
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Inscription...';
+            messageDiv.innerHTML = '';
+            
+            try {
+                // Créer d'abord l'utilisateur en attente
+                const response = await fetch('http://localhost:8000/users/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        email, 
+                        name, 
+                        password,
+                    })
+                });
+                
+                if (response.ok) {
+                    // Utilisateur créé en attente, rediriger vers le lien de paiement
+                    messageDiv.innerHTML = '<div class="success">Compte créé ! Redirection vers le système de paiement...</div>';
+                    
+                    // Récupérer le lien de réponse du backend et rediriger
+                    const data = await response.json();
+                    if (data.checkoutUrl) {
+                        window.location.href = data.checkoutUrl;
+                    } else {
+                        messageDiv.innerHTML = '<div class="error">Erreur : Aucun lien de paiement reçu du serveur.</div>';
+                    }
+                    
+                } else {
+                    // Erreur d'inscription
+                    const data = await response.json();
+                    messageDiv.innerHTML = '<div class="error">' + (data.message || 'Erreur lors de l\'inscription') + '</div>';
+                }
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                messageDiv.innerHTML = '<div class="error">Erreur de connexion. Vérifiez que le serveur backend est démarré sur localhost:8000.</div>';
+            } finally {
+                // Réactiver le bouton
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'S\'inscrire';
+            }
+        });
+
+        // Validation en temps réel des mots de passe
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const messageDiv = document.getElementById('message');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                messageDiv.innerHTML = '<div class="error">Les mots de passe ne correspondent pas</div>';
+            } else if (confirmPassword && password === confirmPassword) {
+                messageDiv.innerHTML = '<div class="success">Les mots de passe correspondent</div>';
+            } else {
+                messageDiv.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>

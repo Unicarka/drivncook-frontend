@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIV'N COOK - Devenez Franchisé Food Truck</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-link.logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        
+        .nav-link.logout:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="DRIV'N COOK" class="logo">
+                <span class="logo-text">DRIV'N COOK</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link btn btn-secondary">Se connecter</a>
+                </li>
+                <li class="nav-item">
+                    <a href="register.html" class="nav-link btn btn-primary">S'inscrire</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Devenez Franchisé DRIV'N COOK</h1>
+                <p class="hero-description">
+                    Rejoignez le réseau de food trucks le plus innovant de France ! 
+                    Pour seulement 50 000€, obtenez votre licence exclusive et accédez à notre plateforme de gestion complète.
+                </p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn btn-primary">Devenir Franchisé - 50 000€</a>
+                    <a href="#features" class="btn btn-secondary">Découvrir nos services</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/hero-illustration.svg" alt="Food Truck Franchisé" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Ce que vous obtenez avec votre licence</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/icons/truck.svg" alt="Camions">
+                    </div>
+                    <h3>Food Truck Équipé</h3>
+                    <p>Un food truck moderne et entièrement équipé, prêt à l'emploi avec tous les équipements nécessaires.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/icons/shopping.svg" alt="Achats">
+                    </div>
+                    <h3>Plateforme de Gestion</h3>
+                    <p>Accès complet à notre plateforme de gestion : achats, ventes, stocks et analyses en temps réel.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/icons/chart.svg" alt="Ventes">
+                    </div>
+                    <h3>Support et Formation</h3>
+                    <p>Formation complète, support 24/7 et accompagnement personnalisé pour votre réussite.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/icons/users.svg" alt="Franchisés">
+                    </div>
+                    <h3>Réseau Exclusif</h3>
+                    <p>Intégration dans notre réseau de franchisés avec partage d'expériences et bonnes pratiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title">Pourquoi choisir DRIV'N COOK ?</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Food Trucks Actifs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Franchisés Satisfaits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">€2.5M+</div>
+                    <div class="stat-label">Chiffre d'Affaires Total</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Taux de Réussite</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Prêt à devenir votre propre patron ?</h2>
+                <p>Rejoignez le réseau DRIV'N COOK et démarrez votre aventure entrepreneuriale dès aujourd'hui !</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary btn-large">Devenir Franchisé - 50 000€</a>
+                    <a href="login.html" class="btn btn-secondary">Déjà inscrit ? Se connecter</a>
+                </div>
+                <div class="cta-info">
+                    <p><strong>Inclus dans votre licence :</strong> Food truck équipé, formation complète, support 24/7, plateforme de gestion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DRIV'N COOK</h4>
+                    <p>Le réseau de food trucks le plus innovant de France. Rejoignez-nous et devenez votre propre patron !</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="login.html">Se connecter</a></li>
+                        <li><a href="register.html">S'inscrire</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: contact@drivncook.com</p>
+                    <p>Téléphone: +33 1 23 45 67 89</p>
+                    <p>Licence: 50 000€ (paiement unique)</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DRIV'N COOK. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html> 

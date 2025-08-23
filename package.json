@@ -1,0 +1,15 @@
+{
+  "name": "drivncook-frontend",
+  "version": "1.0.0",
+  "description": "Frontend statique pour DRIV'N COOK",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve . -l 5173"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}

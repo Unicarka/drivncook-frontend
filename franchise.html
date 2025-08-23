@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Franchisé - DRIV'N COOK</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-link.logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        
+        .nav-link.logout:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="DRIV'N COOK" class="logo">
+                <span class="logo-text">DRIV'N COOK</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="camions.html" class="nav-link">Camions</a>
+                </li>
+                <li class="nav-item">
+                    <a href="achats.html" class="nav-link">Achats</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ventes.html" class="nav-link">Ventes</a>
+                </li>
+                <li class="nav-item">
+                    <button id="logoutBtn" class="nav-link logout">Déconnexion</button>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section (Visible by default) -->
+    <section id="loginSection" class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2>Espace Franchisé</h2>
+                    <p>Connectez-vous à votre espace personnel</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" id="password" name="password" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franchise Dashboard (Hidden by default) -->
+    <section id="franchiseDashboard" class="franchise-dashboard" style="display: none;">
+        <!-- Header -->
+        <section class="dashboard-header">
+            <div class="container">
+                <div class="franchise-header">
+                    <div>
+                        <h1 class="dashboard-title">Espace Franchisé</h1>
+                        <p class="dashboard-subtitle">Bienvenue, <span id="franchiseName">Camion Paris Nord</span></p>
+                    </div>
+                    <div class="franchise-actions">
+                        <button id="logoutBtn" class="btn btn-secondary">Déconnexion</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Content -->
+        <section class="dashboard">
+            <div class="container">
+                <!-- Quick Stats -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="weeklyRevenue">€2,450</div>
+                        <div class="stat-card-label">CA de la Semaine</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="weeklyOrders">156</div>
+                        <div class="stat-card-label">Commandes Semaine</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="averageRating">4.8/5</div>
+                        <div class="stat-card-label">Note Moyenne</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="weeklyGrowth">+8%</div>
+                        <div class="stat-card-label">vs Semaine Précédente</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button id="editProfileBtn" class="btn btn-primary">Modifier Mon Profil</button>
+                    <button id="newOrderBtn" class="btn btn-secondary">Nouvelle Commande</button>
+                </div>
+
+                <!-- Sales Performance -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 class="table-title">Performance des Ventes</h2>
+                        <div class="period-selector">
+                            <select id="periodSelect">
+                                <option value="current">Semaine en cours</option>
+                                <option value="previous">Semaine précédente</option>
+                                <option value="month">Ce mois</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th>Quantité</th>
+                                <th>Chiffre d'Affaires</th>
+                                <th>% du CA</th>
+                                <th>Évolution</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesPerformanceTable">
+                            <!-- Contenu dynamique -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dynamic-content.js"></script>
+    <script src="js/franchise.js"></script>
+    <script src="js/route-guard.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Mise à jour du contenu franchise avec les données de configuration
+        document.addEventListener('DOMContentLoaded', function() {
+            const cfg = window.CONFIG;
+            if (cfg && cfg.demoData) {
+                // Mise à jour du nom de la franchise
+                const franchiseName = document.getElementById('franchiseName');
+                if (franchiseName) {
+                    franchiseName.textContent = cfg.demoData.franchise.franchiseName;
+                }
+
+                // Mise à jour des statistiques
+                const weeklyRevenue = document.getElementById('weeklyRevenue');
+                const weeklyOrders = document.getElementById('weeklyOrders');
+                const averageRating = document.getElementById('averageRating');
+                const weeklyGrowth = document.getElementById('weeklyGrowth');
+                
+                if (weeklyRevenue) weeklyRevenue.textContent = cfg.demoData.franchise.stats.weeklyRevenue;
+                if (weeklyOrders) weeklyOrders.textContent = cfg.demoData.franchise.stats.weeklyOrders;
+                if (averageRating) averageRating.textContent = cfg.demoData.franchise.stats.averageRating;
+                if (weeklyGrowth) weeklyGrowth.textContent = cfg.demoData.franchise.stats.weeklyGrowth;
+
+                // Mise à jour du tableau de performance des ventes
+                const salesPerformanceTable = document.getElementById('salesPerformanceTable');
+                if (salesPerformanceTable) {
+                    const currentData = cfg.salesData.current;
+                    salesPerformanceTable.innerHTML = Object.entries(currentData).map(([category, data]) => `
+                        <tr>
+                            <td>${category.charAt(0).toUpperCase() + category.slice(1)}</td>
+                            <td>${data.quantity}</td>
+                            <td>€${data.revenue}</td>
+                            <td>${data.percentage}%</td>
+                            <td><span class="status-badge status-${data.evolution === 'Stable' ? 'maintenance' : 'active'}">${data.evolution === 'Stable' ? '→ Stable' : `↗️ ${data.evolution}`}</span></td>
+                        </tr>
+                    `).join('');
+                }
+            }
+        });
+    </script>
+</body>
+</html> 
