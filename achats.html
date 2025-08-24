@@ -59,14 +59,15 @@
         }
 
         .total-price {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 8px 16px;
             font-size: 18px;
-            color: #667eea;
-            margin-bottom: 15px;
+            font-weight: 600;
+            color: #333;
+            min-width: 80px;
             text-align: center;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            border: 2px solid #667eea;
         }
 
         .no-purchases {
@@ -90,6 +91,156 @@
             font-weight: 500;
             color: #333;
         }
+
+        /* Styles pour les commandes affichées */
+        .order-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .success-order {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .order-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .order-status.success {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .order-details p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .order-details strong {
+            color: #333;
+        }
+
+        /* Styles pour la section stock */
+        .loading-stock {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .loading-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stock-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .stock-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .stock-item.low-stock {
+            border-left: 4px solid #ff9800;
+        }
+
+        .stock-item.out-of-stock {
+            border-left: 4px solid #f44336;
+        }
+
+        .stock-item.well-stocked {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .stock-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .stock-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .stock-quantity {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2196F3;
+            margin-bottom: 5px;
+        }
+
+        .stock-status {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .stock-status.low {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .stock-status.out {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .stock-status.good {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .no-truck-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .no-truck-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
     </style>
 </head>
 <body>
@@ -104,9 +255,7 @@
                 <li class="nav-item">
                     <a href="dashboard.html" class="nav-link">Dashboard</a>
                 </li>
-                <li class="nav-item">
-                    <a href="camions.html" class="nav-link">Camions</a>
-                </li>
+
                 <li class="nav-item">
                     <a href="achats.html" class="nav-link active">Achats</a>
                 </li>
@@ -144,71 +293,49 @@
                 <h2 class="table-title mb-20">Nouvelle Commande</h2>
                 <form id="newPurchaseForm">
                     <div class="form-group">
-                        <label for="franchise" class="form-label">Entrepôt de commande</label>
-                        <select id="franchise" class="form-select" required>
-                            <option value="">Sélectionner votre entrepôt</option>
-                            <option value="1">🏢 Entrepôt NORD - Saint Denis</option>
-                            <option value="2">🏢 Entrepôt SUD - Ivry</option>
-                            <option value="3">🏢 Entrepôt OUEST - Nanterre</option>
-                            <option value="4">🏢 Entrepôt EST - Pantin</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
                         <label class="form-label">Produits à commander</label>
                         <div class="products-selection">
                             <div class="product-item">
                                 <label>🍔 Burger (10€)</label>
-                                <input type="number" id="quantity-burger" class="form-input quantity-input" placeholder="0" min="0" data-product-id="1" data-price="10">
+                                <input type="number" id="quantity-burger" class="form-input quantity-input" placeholder="0" min="0" data-product-name="Burger" data-price="10">
                             </div>
                             <div class="product-item">
                                 <label>🍕 Pizza (10€)</label>
-                                <input type="number" id="quantity-pizza" class="form-input quantity-input" placeholder="0" min="0" data-product-id="2" data-price="10">
+                                <input type="number" id="quantity-pizza" class="form-input quantity-input" placeholder="0" min="0" data-product-name="Pizza" data-price="10">
                             </div>
                             <div class="product-item">
                                 <label>🌮 Tacos (10€)</label>
-                                <input type="number" id="quantity-tacos" class="form-input quantity-input" placeholder="0" min="0" data-product-id="3" data-price="10">
+                                <input type="number" id="quantity-tacos" class="form-input quantity-input" placeholder="0" min="0" data-product-name="Tacos" data-price="10">
                             </div>
                             <div class="product-item">
                                 <label>🥗 Salad (10€)</label>
-                                <input type="number" id="quantity-salad" class="form-input quantity-input" placeholder="0" min="0" data-product-id="4" data-price="10">
+                                <input type="number" id="quantity-salad" class="form-input quantity-input" placeholder="0" min="0" data-product-name="Salad" data-price="10">
                             </div>
                             <div class="product-item">
                                 <label>🥤 Soda (3€)</label>
-                                <input type="number" id="quantity-soda" class="form-input quantity-input" placeholder="0" min="0" data-product-id="5" data-price="3">
+                                <input type="number" id="quantity-soda" class="form-input quantity-input" placeholder="0" min="0" data-product-name="Soda" data-price="3">
                             </div>
                         </div>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="deliveryDate" class="form-label">Date de livraison souhaitée</label>
-                        <input type="date" id="deliveryDate" class="form-input" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="notes" class="form-label">Notes</label>
-                        <textarea id="notes" class="form-input" rows="3" placeholder="Informations supplémentaires..."></textarea>
-                    </div>
-                    
                     <div class="form-actions">
                         <div class="total-price">
-                            <strong>Prix total : <span id="totalPrice">0€</span></strong>
+                            <span id="totalPrice">0€</span>
                         </div>
                         <button type="submit" class="btn btn-primary" id="submitBtn">Commander</button>
                     </div>
                 </form>
             </div>
 
-            <!-- Purchases Table -->
+            <!-- Stock Section -->
             <div class="table-container">
                 <div class="table-header">
-                    <h2 class="table-title">Historique des Commandes</h2>
+                    <h2 class="table-title">Stock de Mon Camion</h2>
                 </div>
-                <div id="purchasesTable">
-                    <div class="no-purchases">
-                        <div class="no-purchases-icon">📦</div>
-                        <p>Aucune commande effectuée pour le moment</p>
-                        <p>Commencez par créer votre première commande ci-dessus</p>
+                <div id="stockTable">
+                    <div class="loading-stock">
+                        <div class="loading-icon">⏳</div>
+                        <p>Chargement du stock...</p>
                     </div>
                 </div>
             </div>
@@ -224,6 +351,163 @@
     <script>
         // Initialisation de la page des achats
         document.addEventListener('DOMContentLoaded', function() {
+
+            // Charger le stock du camion de l'utilisateur
+            async function loadTruckStock() {
+                try {
+                    const token = localStorage.getItem('authToken');
+                    if (!token) {
+                        showNoAuthMessage();
+                        return;
+                    }
+
+                    const response = await fetch('http://localhost:8000/trucks/my-truck', {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+
+                    if (response.ok) {
+                        const truck = await response.json();
+                        displayTruckStock(truck.stock);
+                    } else if (response.status === 404) {
+                        showNoTruckMessage();
+                    } else {
+                        showErrorMessage('Erreur lors du chargement du stock');
+                    }
+                } catch (error) {
+                    console.error('Erreur lors du chargement du stock:', error);
+                    showErrorMessage('Erreur de connexion au serveur');
+                }
+            }
+
+            // Afficher le stock du camion
+            function displayTruckStock(stock) {
+                const stockTable = document.getElementById('stockTable');
+                
+                if (!stock || stock.length === 0) {
+                    stockTable.innerHTML = `
+                        <div class="no-truck-message">
+                            <div class="no-truck-icon">🚛</div>
+                            <p>Aucun stock disponible</p>
+                            <p>Votre camion n'a pas encore de produits en stock</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const stockHTML = stock.map(item => {
+                    const status = getStockStatus(item.quantity);
+                    const icon = getProductIcon(item.name);
+                    
+                    return `
+                        <div class="stock-item ${status.class}" data-product-name="${item.name}">
+                            <div class="stock-icon">${icon}</div>
+                            <div class="stock-name">${item.name}</div>
+                            <div class="stock-quantity">${item.quantity}</div>
+                            <div class="stock-status ${status.status}">${status.text}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                stockTable.innerHTML = `
+                    <div class="stock-grid">
+                        ${stockHTML}
+                    </div>
+                `;
+            }
+
+            // Déterminer le statut du stock
+            function getStockStatus(quantity) {
+                if (quantity === 0) {
+                    return { class: 'out-of-stock', status: 'out', text: 'Rupture' };
+                } else if (quantity <= 5) {
+                    return { class: 'low-stock', status: 'low', text: 'Faible' };
+                } else {
+                    return { class: 'well-stocked', status: 'good', text: 'Bon' };
+                }
+            }
+
+            // Obtenir l'icône du produit
+            function getProductIcon(productName) {
+                const icons = {
+                    'Burger': '🍔',
+                    'Pizza': '🍕',
+                    'Tacos': '🌮',
+                    'Salad': '🥗',
+                    'Soda': '🥤'
+                };
+                return icons[productName] || '📦';
+            }
+
+            // Afficher le message d'erreur
+            function showErrorMessage(message) {
+                const stockTable = document.getElementById('stockTable');
+                stockTable.innerHTML = `
+                    <div class="no-truck-message">
+                        <div class="no-truck-icon">❌</div>
+                        <p>${message}</p>
+                    </div>
+                `;
+            }
+
+            // Afficher le message d'authentification
+            function showNoAuthMessage() {
+                const stockTable = document.getElementById('stockTable');
+                stockTable.innerHTML = `
+                    <div class="no-truck-message">
+                        <div class="no-truck-icon">🔒</div>
+                        <p>Vous devez être connecté pour voir le stock</p>
+                        <p>Connectez-vous pour accéder à cette information</p>
+                    </div>
+                `;
+            }
+
+            // Afficher le message pas de camion
+            function showNoTruckMessage() {
+                const stockTable = document.getElementById('stockTable');
+                stockTable.innerHTML = `
+                    <div class="no-truck-message">
+                        <div class="no-truck-icon">🚛</div>
+                        <p>Aucun camion trouvé</p>
+                        <p>Vous devez d'abord acheter un camion pour avoir du stock</p>
+                    </div>
+                `;
+            }
+
+            // Charger le stock au chargement de la page
+            loadTruckStock();
+
+            // Vérifier si on revient d'un paiement Stripe réussi
+            function checkStripeReturn() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const sessionId = urlParams.get('session_id');
+                const success = urlParams.get('success');
+                
+                if (success === 'true' && sessionId) {
+                    // On revient d'un paiement réussi, recharger le stock
+                    setTimeout(() => {
+                        loadTruckStock();
+                    }, 2000); // Attendre 2 secondes que le webhook traite
+                    // Nettoyer l'URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            }
+
+            // Fonction pour obtenir l'ID d'un produit par son nom
+            function getProductIdByName(productName) {
+                const productMap = {
+                    'Burger': 1,  // ID réel dans la config backend
+                    'Pizza': 2,    // ID réel dans la config backend
+                    'Tacos': 3,    // ID réel dans la config backend
+                    'Salad': 4,    // ID réel dans la config backend
+                    'Soda': 5      // ID réel dans la config backend
+                };
+                return productMap[productName];
+            }
+
+            // Vérifier le retour de Stripe au chargement
+            checkStripeReturn();
 
             // Calcul du prix total en temps réel
             function calculateTotalPrice() {
@@ -263,8 +547,10 @@
                         quantityInputs.forEach(input => {
                             const quantity = parseInt(input.value) || 0;
                             if (quantity > 0) {
+                                const productName = input.getAttribute('data-product-name');
+                                const productId = getProductIdByName(productName);
                                 products.push({
-                                    id: parseInt(input.getAttribute('data-product-id')),
+                                    id: productId,
                                     quantity: quantity
                                 });
                             }
@@ -273,20 +559,6 @@
                         // Vérifier qu'au moins un produit est sélectionné
                         if (products.length === 0) {
                             alert('❌ Veuillez sélectionner au moins un produit à commander');
-                            return;
-                        }
-                        
-                        // Vérifier que l'entrepôt est sélectionné
-                        const warehouse = document.getElementById('franchise').value;
-                        if (!warehouse) {
-                            alert('❌ Veuillez sélectionner un entrepôt');
-                            return;
-                        }
-                        
-                        // Vérifier que la date de livraison est sélectionnée
-                        const deliveryDate = document.getElementById('deliveryDate').value;
-                        if (!deliveryDate) {
-                            alert('❌ Veuillez sélectionner une date de livraison');
                             return;
                         }
                         
