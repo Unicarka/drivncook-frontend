@@ -262,6 +262,9 @@
                 <li class="nav-item">
                     <a href="ventes.html" class="nav-link">Ventes</a>
                 </li>
+                <li class="nav-item">
+                    <a href="parking.html" class="nav-link">Parking</a>
+                </li>
                 <li class="nav-item user-menu">
                     <a id="profileLink" href="profile.html" class="nav-link profile">Mon profil</a>
                 </li>
@@ -345,6 +348,7 @@
     <!-- Scripts -->
     <script src="js/config.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/api-utils.js"></script>
     <script src="js/dynamic-content.js"></script>
     <script src="js/route-guard.js"></script>
     <script src="js/main.js"></script>
@@ -361,20 +365,16 @@
                         return;
                     }
 
-                    const response = await fetch('http://localhost:8000/trucks/my-truck', {
-                        headers: {
-                            'Authorization': `Bearer ${token}`
-                        }
-                    });
+                                    const response = await fetchWithTokenRefresh('http://localhost:8000/trucks/my-stock');
 
-                    if (response.ok) {
-                        const truck = await response.json();
-                        displayTruckStock(truck.stock);
-                    } else if (response.status === 404) {
-                        showNoTruckMessage();
-                    } else {
-                        showErrorMessage('Erreur lors du chargement du stock');
-                    }
+        if (response.ok) {
+            const truck = await response.json();
+            displayTruckStock(truck.stock);
+        } else if (response.status === 404) {
+            showNoTruckMessage();
+        } else {
+            showErrorMessage('Erreur lors du chargement du stock');
+        }
                 } catch (error) {
                     console.error('Erreur lors du chargement du stock:', error);
                     showErrorMessage('Erreur de connexion au serveur');
@@ -396,7 +396,32 @@
                     return;
                 }
 
-                const stockHTML = stock.map(item => {
+                // Ordre fixe des produits pour l'affichage
+                const productOrder = ['Burger', 'Pizza', 'Tacos', 'Salad', 'Soda'];
+                
+                // Créer un map pour accéder rapidement au stock par nom
+                const stockMap = {};
+                stock.forEach(item => {
+                    stockMap[item.name] = item;
+                });
+                
+                // Générer le HTML dans l'ordre fixe
+                const stockHTML = productOrder.map(productName => {
+                    const item = stockMap[productName];
+                    if (!item) {
+                        // Si le produit n'existe pas dans le stock, afficher 0
+                        const status = getStockStatus(0);
+                        const icon = getProductIcon(productName);
+                        return `
+                            <div class="stock-item ${status.class}" data-product-name="${productName}">
+                                <div class="stock-icon">${icon}</div>
+                                <div class="stock-name">${productName}</div>
+                                <div class="stock-quantity">0</div>
+                                <div class="stock-status ${status.status}">${status.text}</div>
+                            </div>
+                        `;
+                    }
+                    
                     const status = getStockStatus(item.quantity);
                     const icon = getProductIcon(item.name);
                     
@@ -497,14 +522,17 @@
             // Fonction pour obtenir l'ID d'un produit par son nom
             function getProductIdByName(productName) {
                 const productMap = {
-                    'Burger': 1,  // ID réel dans la config backend
-                    'Pizza': 2,    // ID réel dans la config backend
-                    'Tacos': 3,    // ID réel dans la config backend
-                    'Salad': 4,    // ID réel dans la config backend
-                    'Soda': 5      // ID réel dans la config backend
+                    'Burger': 0,  // ID réel dans la config backend
+                    'Pizza': 1,   // ID réel dans la config backend
+                    'Tacos': 2,   // ID réel dans la config backend
+                    'Salad': 3,   // ID réel dans la config backend
+                    'Soda': 4     // ID réel dans la config backend
                 };
                 return productMap[productName];
             }
+
+            // Charger le stock au chargement de la page
+            loadTruckStock();
 
             // Vérifier le retour de Stripe au chargement
             checkStripeReturn();
@@ -549,12 +577,15 @@
                             if (quantity > 0) {
                                 const productName = input.getAttribute('data-product-name');
                                 const productId = getProductIdByName(productName);
+                                console.log(`Produit: ${productName}, ID: ${productId}, Quantité: ${quantity}`);
                                 products.push({
                                     id: productId,
                                     quantity: quantity
                                 });
                             }
                         });
+                        
+                        console.log('Produits à commander:', products);
                         
                         // Vérifier qu'au moins un produit est sélectionné
                         if (products.length === 0) {

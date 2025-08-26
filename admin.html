@@ -218,11 +218,7 @@
                     <p>Gérer le parc de véhicules, ajouter de nouveaux camions, suivre la maintenance et l'état des véhicules.</p>
                 </div>
 
-                <div class="admin-menu-item" onclick="handleAdminAction('parking')">
-                    <div class="icon">🅿️</div>
-                    <h3>Places de Parking</h3>
-                    <p>Gérer les emplacements de parking, les zones de stationnement et la disponibilité des places.</p>
-                </div>
+
 
                 <div class="admin-menu-item" onclick="handleAdminAction('revenue')">
                     <div class="icon">💰</div>
@@ -260,13 +256,9 @@
                     await loadUsers();
                     break;
                 case 'trucks':
-                    alert('Gestion des Camions - Fonctionnalité à implémenter');
-                    // Ici vous pourrez ajouter la logique pour gérer les camions
+                    window.location.href = 'camions-admin.html';
                     break;
-                case 'parking':
-                    alert('Gestion des Places de Parking - Fonctionnalité à implémenter');
-                    // Ici vous pourrez ajouter la logique pour gérer les places de parking
-                    break;
+
                 case 'revenue':
                     alert('Chiffres d\'Affaires - Fonctionnalité à implémenter');
                     // Ici vous pourrez ajouter la logique pour afficher les chiffres d'affaires

@@ -228,15 +228,11 @@
             font-size: 1.1rem;
         }
 
-        .truck-status, .truck-revenue, .truck-maintenance, .truck-stock {
+        .truck-revenue, .truck-stock {
             font-size: 1.2rem;
             font-weight: 600;
             color: #333;
         }
-
-        .truck-status.delivery { color: #28a745; }
-        .truck-status.returning { color: #ffc107; }
-        .truck-status.parked { color: #6c757d; }
     </style>
 </head>
 <body>
@@ -257,6 +253,9 @@
                 </li>
                 <li class="nav-item">
                     <a href="ventes.html" class="nav-link">Ventes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="parking.html" class="nav-link">Parking</a>
                 </li>
                  <li class="nav-item user-menu">
                      <a id="profileLink" href="profile.html" class="nav-link profile">Mon profil</a>
@@ -299,8 +298,8 @@
                     <div class="stat-label">Livraisons Effectuées</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number" id="customerSatisfaction">-</div>
-                    <div class="stat-label">Statut du Camion</div>
+                    <div class="stat-number" id="totalStock">0</div>
+                    <div class="stat-label">Total du Stock</div>
                 </div>
             </div>
 
@@ -309,16 +308,8 @@
                 <h2 class="section-title">Informations de votre Camion</h2>
                 <div class="truck-info-grid">
                     <div class="truck-info-card">
-                        <h3>État du Camion</h3>
-                        <div class="truck-status" id="truckStatus">Chargement...</div>
-                    </div>
-                    <div class="truck-info-card">
                         <h3>Revenus Totaux</h3>
                         <div class="truck-revenue" id="truckRevenue">€0</div>
-                    </div>
-                    <div class="truck-info-card">
-                        <h3>Dernière Maintenance</h3>
-                        <div class="truck-maintenance" id="truckMaintenance">Aucune</div>
                     </div>
                     <div class="truck-info-card">
                         <h3>Stock Actuel</h3>
@@ -401,7 +392,7 @@
                     return;
                 }
 
-                const response = await fetch('http://localhost:8000/trucks/my-truck', {
+                const response = await fetch('http://localhost:8000/trucks/my-stock', {
                     method: 'GET',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -428,27 +419,8 @@
 
         // Fonction pour afficher les informations du camion
         function displayTruckInfo(truck) {
-            // État du camion
-            const statusElement = document.getElementById('truckStatus');
-            const statusText = {
-                'delivery': 'En Livraison',
-                'returning': 'En Retour',
-                'parked': 'Stationné'
-            };
-            statusElement.textContent = statusText[truck.status] || truck.status;
-            statusElement.className = `truck-status ${truck.status}`;
-
             // Revenus
             document.getElementById('truckRevenue').textContent = `€${truck.revenue || 0}`;
-
-            // Dernière maintenance
-            const maintenanceElement = document.getElementById('truckMaintenance');
-            if (truck.lastMaintenanceAt) {
-                const date = new Date(truck.lastMaintenanceAt);
-                maintenanceElement.textContent = date.toLocaleDateString('fr-FR');
-            } else {
-                maintenanceElement.textContent = 'Aucune';
-            }
 
             // Stock
             const stockElement = document.getElementById('truckStock');
@@ -478,22 +450,14 @@
             const estimatedDeliveries = Math.floor((truck.revenue || 0) / 15); // Estimation: 15€ par livraison
             document.getElementById('totalDeliveries').textContent = estimatedDeliveries;
 
-            // Statut du camion
-            const statusText = {
-                'delivery': 'En Livraison',
-                'returning': 'En Retour',
-                'parked': 'Stationné'
-            };
-            document.getElementById('customerSatisfaction').textContent = statusText[truck.status] || truck.status;
-
             // Calculer le total des stocks
             let totalStock = 0;
             if (truck.stock && truck.stock.length > 0) {
                 totalStock = truck.stock.reduce((sum, item) => sum + (item.quantity || 0), 0);
             }
 
-            // Afficher le total des stocks dans une des cartes si on veut
-            // document.getElementById('totalDeliveries').textContent = totalStock;
+            // Afficher le total des stocks
+            document.getElementById('totalStock').textContent = totalStock;
         }
 
         // Fonction pour afficher un message quand l'utilisateur n'a pas de camion
@@ -501,7 +465,7 @@
             document.getElementById('totalTrucks').textContent = '0';
             document.getElementById('monthlyRevenue').textContent = '€0';
             document.getElementById('totalDeliveries').textContent = '0';
-            document.getElementById('customerSatisfaction').textContent = 'Aucun camion';
+            document.getElementById('totalStock').textContent = '0';
         }
     </script>
     <script src="js/route-guard.js"></script>

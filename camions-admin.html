@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Camions - Administration DRIV'N COOK</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-link.logout {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        
+        .nav-link.logout:hover {
+            background: #c0392b;
+        }
+
+        .admin-header {
+            background: #333;
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+
+        .admin-header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .back-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #5a6fd8;
+        }
+
+        .trucks-list {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .trucks-list h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .truck-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .truck-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .truck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .truck-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+            margin: 0;
+        }
+
+        .truck-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-parked {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-free {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .truck-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .stock-list {
+            grid-column: 1 / -1;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .stock-list h4 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stock-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .stock-name {
+            font-size: 0.8rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .stock-quantity {
+            font-size: 0.8rem;
+            color: #667eea;
+            font-weight: 600;
+            background: #e3f2fd;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .stats-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .stats-summary h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.svg" alt="DRIV'N COOK" class="logo">
+                <span class="logo-text">DRIV'N COOK</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="admin.html" class="nav-link">Administration</a>
+                </li>
+                <li class="nav-item">
+                    <button id="logoutBtn" class="nav-link logout">Déconnexion</button>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="admin-header">
+        <div class="container">
+            <a href="admin.html" class="back-button">← Retour à l'administration</a>
+            <h1>Gestion des Camions</h1>
+            <p>Liste de tous les camions et leurs utilisateurs</p>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Résumé des statistiques -->
+            <div class="stats-summary">
+                <h2>Résumé</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalTrucks">0</div>
+                        <div class="stat-label">Total Camions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="parkedTrucks">0</div>
+                        <div class="stat-label">Camions Garés</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="freeTrucks">0</div>
+                        <div class="stat-label">Camions Libres</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des camions -->
+            <div class="trucks-list">
+                <h2>Liste des Camions</h2>
+                <div id="trucksContainer">
+                    <div class="loading">Chargement des camions...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DRIV'N COOK</h4>
+                    <p>Solution complète de gestion pour les services franchisés dans la restauration et la livraison.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="admin.html">Administration</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="achats.html">Achats</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: contact@drivncook.com</p>
+                    <p>Téléphone: +33 1 23 45 67 89</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DRIV'N COOK. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Vérifier que l'utilisateur est connecté
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Charger les camions
+            loadAllTrucks();
+
+            // Gérer la déconnexion
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            });
+        });
+
+                // Charger tous les camions
+        async function loadAllTrucks() {
+            try {
+                console.log('🔍 Chargement des camions...');
+                const token = localStorage.getItem('authToken');
+                if (!token) {
+                    showError('Token d\'authentification manquant');
+                    return;
+                }
+
+                // Récupérer tous les utilisateurs pour filtrer par rôle
+                const usersResponse = await fetch('http://localhost:8000/users', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!usersResponse.ok) {
+                    throw new Error('Erreur lors du chargement des utilisateurs');
+                }
+
+                const allUsers = await usersResponse.json();
+                console.log('👥 Tous les utilisateurs chargés:', allUsers.length);
+
+                // Filtrer seulement les utilisateurs avec le rôle "user"
+                const userUsers = allUsers.filter(user => user.role === 'user');
+                console.log('✅ Utilisateurs "user" filtrés:', userUsers.length);
+
+                // Récupérer tous les camions
+                const trucksResponse = await fetch('http://localhost:8000/trucks/all', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!trucksResponse.ok) {
+                    throw new Error('Erreur lors du chargement des camions');
+                }
+
+                const allTrucks = await trucksResponse.json();
+                console.log('🚛 Tous les camions chargés:', allTrucks.length);
+
+                // Filtrer seulement les camions des utilisateurs "user"
+                const trucks = allTrucks.filter(truck => {
+                    const user = userUsers.find(u => u.id === truck.user);
+                    return user && user.role === 'user';
+                });
+                console.log('✅ Camions des utilisateurs "user" filtrés:', trucks.length);
+
+                // Récupérer les informations des utilisateurs et des parkings pour chaque camion
+                for (const truck of trucks) {
+                    try {
+                        // Récupérer les infos utilisateur depuis notre liste filtrée
+                        const user = userUsers.find(u => u.id === truck.user);
+                        if (user) {
+                            console.log('👤 Utilisateur trouvé:', user);
+                            truck.userName = user.username || user.name || 'Utilisateur sans nom';
+                            truck.userEmail = user.email || 'N/A';
+                            console.log('✅ Nom d\'utilisateur défini:', truck.userName);
+                        } else {
+                            console.log('⚠️ Utilisateur non trouvé dans la liste filtrée');
+                            truck.userName = 'Utilisateur inconnu';
+                            truck.userEmail = 'N/A';
+                        }
+
+                        // Si le camion est garé, récupérer les infos du parking
+                        if (truck.spot) {
+                            try {
+                                // Récupérer tous les parkings et chercher celui qui contient le spot
+                                const parkingsResponse = await fetch('http://localhost:8000/trucks/parkings', {
+                                    headers: {
+                                        'Authorization': `Bearer ${token}`,
+                                        'Content-Type': 'application/json'
+                                    }
+                                });
+
+                                if (parkingsResponse.ok) {
+                                    const parkings = await parkingsResponse.json();
+                                    // Pour l'instant, on va juste afficher le premier parking
+                                    // (en attendant que le backend soit corrigé)
+                                    if (parkings.length > 0) {
+                                        truck.parkingName = parkings[0].name;
+                                    }
+                                }
+                            } catch (error) {
+                                console.error(`Erreur pour le parking du camion ${truck._id}:`, error);
+                                truck.parkingName = 'Erreur';
+                            }
+                        }
+                    } catch (error) {
+                        console.error(`Erreur pour le camion ${truck._id}:`, error);
+                        truck.userName = 'Erreur';
+                        truck.userEmail = 'N/A';
+                    }
+                }
+
+                // Mettre à jour les statistiques
+                updateStats(trucks);
+
+                // Afficher les camions
+                displayTrucks(trucks);
+
+            } catch (error) {
+                console.error('Erreur lors du chargement des camions:', error);
+                showError('Erreur lors du chargement des camions: ' + error.message);
+            }
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats(trucks) {
+            const totalTrucks = trucks.length;
+            const parkedTrucks = trucks.filter(truck => truck.spot).length;
+            const freeTrucks = totalTrucks - parkedTrucks;
+
+            document.getElementById('totalTrucks').textContent = totalTrucks;
+            document.getElementById('parkedTrucks').textContent = parkedTrucks;
+            document.getElementById('freeTrucks').textContent = freeTrucks;
+        }
+
+        // Afficher les camions
+        function displayTrucks(trucks) {
+            const container = document.getElementById('trucksContainer');
+            
+            if (trucks.length === 0) {
+                container.innerHTML = '<div class="error">Aucun camion trouvé</div>';
+                return;
+            }
+
+            const trucksHTML = trucks.map(truck => {
+                // Créer la liste des 5 ingrédients avec leurs quantités
+                const stockItems = ['Burger', 'Pizza', 'Tacos', 'Salad', 'Soda'].map(ingredient => {
+                    const stockItem = truck.stock ? truck.stock.find(s => s.name === ingredient) : null;
+                    const quantity = stockItem ? stockItem.quantity : 0;
+                    return `
+                        <div class="stock-item">
+                            <span class="stock-name">${ingredient}</span>
+                            <span class="stock-quantity">${quantity}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="truck-item">
+                        <div class="truck-header">
+                            <h3 class="truck-title">Camion de ${truck.userName}</h3>
+                            <span class="truck-status ${truck.spot ? 'status-parked' : 'status-free'}">
+                                ${truck.spot ? 'Garé' : 'Libre'}
+                            </span>
+                        </div>
+                        <div class="truck-details">
+                            <div class="detail-group">
+                                <span class="detail-label">Email</span>
+                                <span class="detail-value">${truck.userEmail}</span>
+                            </div>
+                            <div class="detail-group">
+                                <span class="detail-label">Revenus</span>
+                                <span class="detail-value">€${truck.revenue || 0}</span>
+                            </div>
+                            <div class="detail-group">
+                                <span class="detail-label">Statut</span>
+                                <span class="detail-value">${truck.spot ? 'Garé' : 'Non garé'}</span>
+                            </div>
+                            ${truck.spot ? `
+                                <div class="detail-group">
+                                    <span class="detail-label">Parking</span>
+                                    <span class="detail-value">${truck.parkingName || 'N/A'}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="stock-list">
+                            <h4>Stock des Ingrédients</h4>
+                            <div class="stock-items">
+                                ${stockItems}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = trucksHTML;
+        }
+
+        // Afficher une erreur
+        function showError(message) {
+            const container = document.getElementById('trucksContainer');
+            container.innerHTML = `<div class="error">${message}</div>`;
+        }
+    </script>
+    <script src="js/route-guard.js"></script>
+</body>
+</html>
