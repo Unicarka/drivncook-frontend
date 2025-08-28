@@ -38,7 +38,6 @@
                 <li class="nav-item">
                     <a href="dashboard.html" class="nav-link">Dashboard</a>
                 </li>
-
                 <li class="nav-item">
                     <a href="achats.html" class="nav-link">Achats</a>
                 </li>
@@ -77,316 +76,45 @@
             <!-- Stats Cards -->
             <div class="stats-cards">
                 <div class="stat-card">
-                    <div class="stat-card-number">€45,230</div>
-                    <div class="stat-card-label">Chiffre d'Affaires du Mois</div>
+                    <div class="stat-card-number" id="userRevenue">€0</div>
+                    <div class="stat-card-label">Mes Revenus Totaux</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-card-number">1,247</div>
-                    <div class="stat-card-label">Commandes Traitées</div>
+                    <div class="stat-card-number" id="totalItemsSold">0</div>
+                    <div class="stat-card-label">Total Items Vendus</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-card-number">4.6/5</div>
-                    <div class="stat-card-label">Note Moyenne Clients</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-card-number">+12%</div>
-                    <div class="stat-card-label">Croissance vs Mois Précédent</div>
+                    <div class="stat-card-number" id="bestSellingItem">-</div>
+                    <div class="stat-card-label">Produit le Plus Vendu</div>
                 </div>
             </div>
 
-            <!-- Sales Performance by Franchise -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2 class="table-title">Performance des Franchisés</h2>
-                </div>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Franchisé</th>
-                            <th>Chiffre d'Affaires</th>
-                            <th>Commandes</th>
-                            <th>Panier Moyen</th>
-                            <th>Satisfaction</th>
-                            <th>Croissance</th>
-                            <th>Performance</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Restaurant Paris Nord</td>
-                            <td>€12,450</td>
-                            <td>342</td>
-                            <td>€36.40</td>
-                            <td>4.8/5</td>
-                            <td>+15%</td>
-                            <td><span class="status-badge status-active">Excellent</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Lyon Centre</td>
-                            <td>€9,870</td>
-                            <td>287</td>
-                            <td>€34.40</td>
-                            <td>4.6/5</td>
-                            <td>+8%</td>
-                            <td><span class="status-badge status-active">Bon</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Marseille Sud</td>
-                            <td>€8,230</td>
-                            <td>198</td>
-                            <td>€41.60</td>
-                            <td>4.2/5</td>
-                            <td>+5%</td>
-                            <td><span class="status-badge status-maintenance">Moyen</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Toulouse Est</td>
-                            <td>€7,650</td>
-                            <td>176</td>
-                            <td>€43.50</td>
-                            <td>3.9/5</td>
-                            <td>-2%</td>
-                            <td><span class="status-badge status-maintenance">À améliorer</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Nantes Ouest</td>
-                            <td>€6,920</td>
-                            <td>244</td>
-                            <td>€28.40</td>
-                            <td>4.1/5</td>
-                            <td>+3%</td>
-                            <td><span class="status-badge status-maintenance">Moyen</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- Bouton d'impression PDF -->
+            <div class="pdf-actions" style="text-align: center; margin: 30px 0;">
+                <button id="printPdfBtn" class="btn btn-primary" style="padding: 12px 24px; font-size: 16px;">
+                    📄 Imprimer le Rapport PDF
+                </button>
             </div>
 
-            <!-- Top Selling Products -->
+            <!-- Mes Ventes - Items Vendus -->
             <div class="table-container">
                 <div class="table-header">
-                    <h2 class="table-title">Produits les Plus Vendus</h2>
+                    <h2 class="table-title">Mes Items Vendus</h2>
+                    <p class="table-subtitle">Estimation des ventes basée sur le revenu total</p>
                 </div>
                 <table class="table">
                     <thead>
                         <tr>
                             <th>Produit</th>
                             <th>Quantité Vendue</th>
-                            <th>Chiffre d'Affaires</th>
-                            <th>Prix Moyen</th>
-                            <th>Franchisé Principal</th>
-                            <th>Tendance</th>
+                            <th>Prix Unitaire</th>
+                            <th>Revenus Générés</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Burger Classique</td>
-                            <td>1,247</td>
-                            <td>€18,705</td>
-                            <td>€15.00</td>
-                            <td>Paris Nord</td>
-                            <td><span class="status-badge status-active">↗️ +12%</span></td>
-                        </tr>
-                        <tr>
-                            <td>Pizza Margherita</td>
-                            <td>892</td>
-                            <td>€13,380</td>
-                            <td>€15.00</td>
-                            <td>Lyon Centre</td>
-                            <td><span class="status-badge status-active">↗️ +8%</span></td>
-                        </tr>
-                        <tr>
-                            <td>Salade César</td>
-                            <td>654</td>
-                            <td>€8,502</td>
-                            <td>€13.00</td>
-                            <td>Marseille Sud</td>
-                            <td><span class="status-badge status-maintenance">→ Stable</span></td>
-                        </tr>
-                        <tr>
-                            <td>Pâtes Carbonara</td>
-                            <td>543</td>
-                            <td>€7,101</td>
-                            <td>€13.08</td>
-                            <td>Toulouse Est</td>
-                            <td><span class="status-badge status-maintenance">↘️ -3%</span></td>
-                        </tr>
-                        <tr>
-                            <td>Dessert Chocolat</td>
-                            <td>432</td>
-                            <td>€4,320</td>
-                            <td>€10.00</td>
-                            <td>Nantes Ouest</td>
-                            <td><span class="status-badge status-active">↗️ +5%</span></td>
-                        </tr>
+                    <tbody id="itemsSoldTable">
+                        <tr><td colspan="4" class="muted">Chargement des données...</td></tr>
                     </tbody>
                 </table>
-            </div>
-
-            <!-- Recent Orders -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2 class="table-title">Commandes Récentes</h2>
-                </div>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>N° Commande</th>
-                            <th>Franchisé</th>
-                            <th>Client</th>
-                            <th>Produits</th>
-                            <th>Montant</th>
-                            <th>Date</th>
-                            <th>Statut</th>
-                            <th>Note</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>CMD-2025-001</td>
-                            <td>Paris Nord</td>
-                            <td>Jean Martin</td>
-                            <td>Burger Classique + Frites</td>
-                            <td>€18.50</td>
-                            <td>2025-01-15 14:30</td>
-                            <td><span class="status-badge status-active">Livré</span></td>
-                            <td>5/5</td>
-                        </tr>
-                        <tr>
-                            <td>CMD-2025-002</td>
-                            <td>Lyon Centre</td>
-                            <td>Marie Dubois</td>
-                            <td>Pizza Margherita</td>
-                            <td>€15.00</td>
-                            <td>2025-01-15 13:45</td>
-                            <td><span class="status-badge status-active">En livraison</span></td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>CMD-2025-003</td>
-                            <td>Marseille Sud</td>
-                            <td>Pierre Durand</td>
-                            <td>Salade César + Boisson</td>
-                            <td>€16.50</td>
-                            <td>2025-01-15 13:20</td>
-                            <td><span class="status-badge status-maintenance">En préparation</span></td>
-                            <td>-</td>
-                        </tr>
-                        <tr>
-                            <td>CMD-2025-004</td>
-                            <td>Toulouse Est</td>
-                            <td>Sophie Bernard</td>
-                            <td>Pâtes Carbonara + Dessert</td>
-                            <td>€23.08</td>
-                            <td>2025-01-15 12:55</td>
-                            <td><span class="status-badge status-active">Livré</span></td>
-                            <td>4/5</td>
-                        </tr>
-                        <tr>
-                            <td>CMD-2025-005</td>
-                            <td>Nantes Ouest</td>
-                            <td>Lucas Moreau</td>
-                            <td>Burger Végétarien</td>
-                            <td>€17.00</td>
-                            <td>2025-01-15 12:30</td>
-                            <td><span class="status-badge status-active">Livré</span></td>
-                            <td>5/5</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Customer Satisfaction -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2 class="table-title">Satisfaction Client par Franchisé</h2>
-                </div>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Franchisé</th>
-                            <th>Note Moyenne</th>
-                            <th>Nombre d'Avis</th>
-                            <th>5 Étoiles</th>
-                            <th>4 Étoiles</th>
-                            <th>3 Étoiles</th>
-                            <th>2 Étoiles</th>
-                            <th>1 Étoile</th>
-                            <th>Tendance</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Restaurant Paris Nord</td>
-                            <td>4.8/5</td>
-                            <td>342</td>
-                            <td>287 (84%)</td>
-                            <td>41 (12%)</td>
-                            <td>10 (3%)</td>
-                            <td>3 (1%)</td>
-                            <td>1 (0%)</td>
-                            <td><span class="status-badge status-active">↗️ +0.2</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Lyon Centre</td>
-                            <td>4.6/5</td>
-                            <td>287</td>
-                            <td>215 (75%)</td>
-                            <td>52 (18%)</td>
-                            <td>15 (5%)</td>
-                            <td>4 (1%)</td>
-                            <td>1 (0%)</td>
-                            <td><span class="status-badge status-active">↗️ +0.1</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Marseille Sud</td>
-                            <td>4.2/5</td>
-                            <td>198</td>
-                            <td>125 (63%)</td>
-                            <td>45 (23%)</td>
-                            <td>20 (10%)</td>
-                            <td>6 (3%)</td>
-                            <td>2 (1%)</td>
-                            <td><span class="status-badge status-maintenance">→ Stable</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Toulouse Est</td>
-                            <td>3.9/5</td>
-                            <td>176</td>
-                            <td>88 (50%)</td>
-                            <td>44 (25%)</td>
-                            <td>30 (17%)</td>
-                            <td>10 (6%)</td>
-                            <td>4 (2%)</td>
-                            <td><span class="status-badge status-maintenance">↘️ -0.1</span></td>
-                        </tr>
-                        <tr>
-                            <td>Restaurant Nantes Ouest</td>
-                            <td>4.1/5</td>
-                            <td>244</td>
-                            <td>146 (60%)</td>
-                            <td>61 (25%)</td>
-                            <td>25 (10%)</td>
-                            <td>8 (3%)</td>
-                            <td>4 (2%)</td>
-                            <td><span class="status-badge status-active">↗️ +0.1</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Quick Actions -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2 class="table-title">Actions Rapides</h2>
-                </div>
-                <div style="padding: 30px;">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-                        <a href="#" class="btn btn-primary" style="text-align: center;">Générer Rapport</a>
-                        <a href="#" class="btn btn-primary" style="text-align: center;">Analyser Tendances</a>
-                        <a href="#" class="btn btn-primary" style="text-align: center;">Exporter Données</a>
-                        <a href="#" class="btn btn-secondary" style="text-align: center;">Comparer Périodes</a>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -404,7 +132,6 @@
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="dashboard.html">Dashboard</a></li>
-
                         <li><a href="achats.html">Achats</a></li>
                     </ul>
                 </div>
@@ -424,5 +151,162 @@
     <script src="js/auth.js"></script>
     <script src="js/route-guard.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/pdf-generator.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        // Configuration des quantités initiales (à ajuster selon tes besoins)
+        const INITIAL_STOCK = {
+            'Burger': 100,
+            'Pizza': 100,
+            'Tacos': 100,
+            'Salad': 100,
+            'Soda': 100
+        };
+
+        // Prix unitaires des produits
+        const PRODUCT_PRICES = {
+            'Burger': 15,
+            'Pizza': 15,
+            'Tacos': 13,
+            'Salad': 13,
+            'Soda': 3
+        };
+
+        let lastUpdateTime = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSalesData();
+            
+            // Mise à jour toutes les 20 secondes (comme le backend)
+            setInterval(loadSalesData, 20000);
+            
+            // Event listener pour le bouton d'impression PDF
+            document.getElementById('printPdfBtn').addEventListener('click', generateSalesPDF);
+        });
+
+        async function loadSalesData() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                showError('Token manquant. Veuillez vous reconnecter.');
+                return;
+            }
+
+            try {
+                // Récupérer les revenus et le stock actuel
+                const [revenueRes, stockRes] = await Promise.all([
+                    fetch('http://localhost:8000/trucks/revenue', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    }),
+                    fetch('http://localhost:8000/trucks/my-stock', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    })
+                ]);
+
+                let revenue = 0;
+                if (revenueRes.ok) {
+                    revenue = await revenueRes.json();
+                } else if (revenueRes.status === 404) {
+                    revenue = 0; // Gérer le cas où revenue = 0
+                }
+
+                let currentStock = [];
+                if (stockRes.ok) {
+                    const stockData = await stockRes.json();
+                    currentStock = stockData.stock || [];
+                }
+
+                // Calculer les items vendus (estimation basée sur le revenu total)
+                const soldItems = calculateSoldItems(currentStock, revenue);
+                
+                // Mettre à jour l'interface
+                updateSalesDisplay(revenue, soldItems);
+                
+                // Mettre à jour le temps de dernière vente
+                lastUpdateTime = new Date();
+                
+            } catch (error) {
+                console.error('Erreur lors du chargement des données:', error);
+                showError('Erreur lors du chargement des données de ventes');
+            }
+        }
+
+        function calculateSoldItems(currentStock, totalRevenue) {
+            const soldItems = [];
+            let totalSold = 0;
+            let bestSellingItem = { name: '-', quantity: 0 };
+
+            // Calculer le revenu moyen par vente (estimation)
+            const totalPrice = Object.values(PRODUCT_PRICES).reduce((sum, price) => sum + price, 0);
+            const avgPrice = totalPrice / Object.keys(PRODUCT_PRICES).length; // ~11.8€
+            
+            // Estimer le nombre total de ventes
+            const estimatedTotalSales = Math.round(totalRevenue / avgPrice);
+            
+            // Répartir proportionnellement selon les prix
+            Object.keys(PRODUCT_PRICES).forEach(productName => {
+                const price = PRODUCT_PRICES[productName];
+                const priceRatio = price / totalPrice;
+                const estimatedSoldQty = Math.round(estimatedTotalSales * priceRatio);
+                const estimatedRevenue = estimatedSoldQty * price;
+                
+                soldItems.push({
+                    name: productName,
+                    soldQty: estimatedSoldQty,
+                    price,
+                    revenue: estimatedRevenue
+                });
+
+                totalSold += estimatedSoldQty;
+
+                // Trouver le produit le plus vendu
+                if (estimatedSoldQty > bestSellingItem.quantity) {
+                    bestSellingItem = { name: productName, quantity: estimatedSoldQty };
+                }
+            });
+
+            return {
+                items: soldItems,
+                totalSold,
+                bestSellingItem
+            };
+        }
+
+        function updateSalesDisplay(revenue, soldData) {
+            // Mettre à jour les stats cards
+            document.getElementById('userRevenue').textContent = `€${revenue}`;
+            document.getElementById('totalItemsSold').textContent = soldData.totalSold;
+            document.getElementById('bestSellingItem').textContent = soldData.bestSellingItem.name;
+
+            // Mettre à jour le tableau des items vendus
+            const tbody = document.getElementById('itemsSoldTable');
+            
+            // Toujours afficher le tableau, même si certaines quantités sont 0
+
+            const rows = soldData.items.map(item => {
+                // Ne pas afficher de valeurs négatives
+                const displayQty = item.soldQty > 0 ? item.soldQty : 0;
+                const displayRevenue = item.soldQty > 0 ? item.revenue : 0;
+                
+                return `
+                <tr>
+                    <td><strong>${item.name}</strong></td>
+                    <td><span style="color: #e74c3c; font-weight: 600;">${displayQty}</span></td>
+                    <td>€${item.price}</td>
+                    <td><strong>€${displayRevenue}</strong></td>
+                </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = rows;
+        }
+
+        function showError(message) {
+            const tbody = document.getElementById('itemsSoldTable');
+            tbody.innerHTML = `<tr><td colspan="4" class="muted" style="color: #e74c3c;">${message}</td></tr>`;
+        }
+
+
+    </script>
 </body>
 </html> 

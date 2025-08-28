@@ -46,59 +46,6 @@
             opacity: 0.9;
         }
 
-        .admin-menu {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .admin-menu-item {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            min-height: 200px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .admin-menu-item:hover {
-            transform: translateY(-5px);
-            border-color: #e74c3c;
-            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.2);
-        }
-
-        .admin-menu-item h3 {
-            margin: 0 0 15px 0;
-            font-size: 1.3rem;
-            color: #e74c3c;
-            font-weight: 600;
-        }
-
-        .admin-menu-item p {
-            margin: 0;
-            font-size: 1rem;
-            color: #666;
-            line-height: 1.5;
-        }
-
-        .admin-menu-item .icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: #e74c3c;
-        }
-
         .admin-stats-overview {
             background: white;
             border-radius: 12px;
@@ -143,7 +90,229 @@
             border-bottom: 2px solid #e74c3c;
             padding-bottom: 10px;
         }
-        
+
+        /* Styles pour la liste des camions */
+        .trucks-list {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .trucks-list h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .truck-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .truck-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .truck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .truck-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+            margin: 0;
+        }
+
+        .truck-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-parked {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-free {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .truck-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .stock-list {
+            grid-column: 1 / -1;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .stock-list h4 {
+            margin: 0 0 10px 0;
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stock-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .stock-name {
+            font-size: 0.8rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .stock-quantity {
+            font-size: 0.8rem;
+            color: #667eea;
+            font-weight: 600;
+            background: #e3f2fd;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        /* Styles pour la table des utilisateurs */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #111827;
+        }
+
+        .table th, .table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            color: #111827;
+            background: #ffffff;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+
+        .badge-user {
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .badge-admin {
+            background: #fde68a;
+            color: #92400e;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn--sm {
+            padding: 6px 10px;
+            font-size: .85rem;
+            border-radius: 6px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+        }
+
+        .actions-placeholder {
+            display: inline-block;
+            padding: 6px 10px;
+            border: 1px dashed #e5e7eb;
+            border-radius: 999px;
+            color: #9ca3af;
+            background: #f9fafb;
+            font-size: .85rem;
+        }
+
+        .muted {
+            color: #6b7280;
+        }
     </style>
 </head>
 <body>
@@ -162,11 +331,6 @@
                     <button id="logoutBtn" class="nav-link logout">Déconnexion</button>
                 </li>
             </ul>
-            <div class="nav-toggle">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
         </div>
     </nav>
 
@@ -186,51 +350,48 @@
                 <h2 class="admin-section-title">Vue d'Ensemble du Système</h2>
                 <div class="admin-stats-grid">
                     <div class="admin-stat-card">
-                        <div class="admin-stat-number">156</div>
+                        <div class="admin-stat-number" id="statTotalTrucks">—</div>
                         <div class="admin-stat-label">Camions Totaux</div>
                     </div>
                     <div class="admin-stat-card">
-                        <div class="admin-stat-number">52</div>
+                        <div class="admin-stat-number" id="statActiveUsers">—</div>
                         <div class="admin-stat-label">Franchisés Actifs</div>
                     </div>
                     <div class="admin-stat-card">
-                        <div class="admin-stat-number">€245,230</div>
-                        <div class="admin-stat-label">Chiffre d'Affaires Total</div>
+                        <div class="admin-stat-number" id="statTotalRevenue">—</div>
+                        <div class="admin-stat-label">Revenus Totaux</div>
                     </div>
                     <div class="admin-stat-card">
-                        <div class="admin-stat-number">8</div>
-                        <div class="admin-stat-label">Camions en Maintenance</div>
+                        <div class="admin-stat-number" id="statParkings">—</div>
+                        <div class="admin-stat-label">Parkings</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Admin Menu -->
-            <div class="admin-menu">
-                <div class="admin-menu-item" onclick="window.location.href='users.html'">
-                    <div class="icon">👥</div>
-                    <h3>Gestion des Utilisateurs</h3>
-                    <p>Gérer les comptes utilisateurs, créer, modifier et supprimer des comptes. Gérer les rôles et permissions.</p>
+            <!-- LISTES DIRECTEMENT SUR LA PAGE -->
+            <div class="admin-stats-overview">
+                <h2 class="admin-section-title">Utilisateurs</h2>
+                <div class="card" style="background:#fff; border-radius:12px; padding:0; overflow:hidden;">
+                    <table class="table" style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Rôle</th>
+                                <th style="text-align: right;">Chiffre d'affaires</th>
+                                <th style="width:230px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTable">
+                            <tr><td colspan="5" class="muted">Chargement...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+            </div>
 
-                <div class="admin-menu-item" onclick="handleAdminAction('trucks')">
-                    <div class="icon">🚛</div>
-                    <h3>Gestion des Camions</h3>
-                    <p>Gérer le parc de véhicules, ajouter de nouveaux camions, suivre la maintenance et l'état des véhicules.</p>
-                </div>
-
-
-
-                <div class="admin-menu-item" onclick="handleAdminAction('revenue')">
-                    <div class="icon">💰</div>
-                    <h3>Chiffres d'Affaires</h3>
-                    <p>Consulter les rapports financiers, analyser les performances et suivre les revenus par zone.</p>
-                </div>
-
-                <div class="admin-menu-item" onclick="handleAdminAction('reports')">
-                    <div class="icon">📊</div>
-                    <h3>Rapports et Statistiques</h3>
-                    <p>Générer des rapports détaillés, consulter les statistiques et analyser les tendances.</p>
-                </div>
+            <div class="admin-stats-overview">
+                <h2 class="admin-section-title">Camions</h2>
+                <div id="adminTrucksContainer"><div class="muted">Chargement des camions...</div></div>
             </div>
 
             
@@ -240,109 +401,146 @@
     <!-- Scripts -->
     <script>
         // Vérifier uniquement que l'utilisateur est connecté
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', initAdmin);
+
+        async function initAdmin() {
             const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
             if (!isLoggedIn) {
                 window.location.href = 'login.html';
                 return;
             }
-        });
+            await loadAdminData();
+        }
 
-        // Fonction pour gérer les actions d'administration
-        async function handleAdminAction(action) {
-            switch(action) {
-                case 'users':
-                    document.getElementById('usersSection').style.display = 'block';
-                    await loadUsers();
-                    break;
-                case 'trucks':
-                    window.location.href = 'camions-admin.html';
-                    break;
+        async function loadAdminData() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+            try {
+                const [usersRes, trucksRes] = await Promise.all([
+                    fetch('http://localhost:8000/users', { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch('http://localhost:8000/trucks/all', { headers: { 'Authorization': `Bearer ${token}` } })
+                ]);
 
-                case 'revenue':
-                    alert('Chiffres d\'Affaires - Fonctionnalité à implémenter');
-                    // Ici vous pourrez ajouter la logique pour afficher les chiffres d'affaires
-                    break;
-                case 'reports':
-                    alert('Rapports et Statistiques - Fonctionnalité à implémenter');
-                    // Ici vous pourrez ajouter la logique pour générer des rapports
-                    break;
-                default:
-                    alert('Action non reconnue');
+                const [users, trucks] = await Promise.all([
+                    usersRes.json(), trucksRes.json()
+                ]);
+
+                renderUsers(users, trucks);
+                renderTrucks(users, trucks);
+
+                // stats
+                const totalRevenue = trucks.reduce((sum, t) => sum + (t.revenue || 0), 0);
+                document.getElementById('statTotalTrucks').textContent = trucks.length;
+                document.getElementById('statActiveUsers').textContent = users.filter(u => u.role === 'user').length;
+                document.getElementById('statTotalRevenue').textContent = `€${totalRevenue}`;
+                document.getElementById('statParkings').textContent = '—';
+            } catch (e) {
+                console.error('Erreur chargement admin:', e);
             }
         }
 
-        async function loadUsers() {
-            const table = document.getElementById('usersTable');
-            if (!table) return;
-            table.innerHTML = '<tr><td colspan="4" class="muted">Chargement...</td></tr>';
-
-            const token = localStorage.getItem('authToken');
-            if (!token) {
-                table.innerHTML = '<tr><td colspan="4" class="muted">Token manquant. Veuillez vous reconnecter.</td></tr>';
+        function renderUsers(users, trucks) {
+            const tbody = document.getElementById('adminUsersTable');
+            if (!Array.isArray(users)) {
+                tbody.innerHTML = '<tr><td colspan="5" class="muted">Erreur utilisateurs</td></tr>';
                 return;
             }
-            try {
-                const res = await fetch('http://localhost:8000/users', {
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }
-                });
-                const data = await res.json();
-                if (!res.ok || !Array.isArray(data)) {
-                    table.innerHTML = `<tr><td colspan="4" class="muted">${(data && data.message) || 'Erreur lors du chargement des utilisateurs'}</td></tr>`;
-                    return;
-                }
-
-                const users = data.filter(u => (u.role || '').toLowerCase() === 'user');
-                if (users.length === 0) {
-                    table.innerHTML = '<tr><td colspan="4" class="muted">Aucun utilisateur à afficher.</td></tr>';
-                    return;
-                }
-                table.innerHTML = users.map(u => `
-                    <tr data-user-id="${u.id}">
+            const byUserIdRevenue = new Map();
+            (trucks || []).forEach(t => {
+                byUserIdRevenue.set(String(t.user), (byUserIdRevenue.get(String(t.user)) || 0) + (t.revenue || 0));
+            });
+            tbody.innerHTML = users.map(u => {
+                const role = (u.role || '').toLowerCase();
+                const badge = role === 'admin' ? 'badge-admin' : 'badge-user';
+                const revenue = byUserIdRevenue.get(String(u.id)) || 0;
+                const actions = role === 'admin' ? 
+                    '<span class="actions-placeholder">Aucune action</span>' : 
+                    `<button class="btn btn-primary btn--sm" onclick="promoteToAdmin('${u.id}')">Passer admin</button>`;
+                
+                return `
+                    <tr>
                         <td>${u.name || '-'}</td>
                         <td>${u.email || '-'}</td>
-                        <td><span class="badge badge-user">user</span></td>
-                        <td><button class="btn-danger" onclick="deleteUser('${u.id}')">Supprimer</button></td>
+                        <td><span class="badge ${badge}">${role || '-'}</span></td>
+                        <td style="text-align: right;">€${revenue}</td>
+                        <td class="actions">${actions}</td>
                     </tr>
-                `).join('');
-            } catch (e) {
-                table.innerHTML = '<tr><td colspan="4" class="muted">Erreur réseau</td></tr>';
-            }
+                `;
+            }).join('');
         }
 
-        async function deleteUser(userId) {
-            if (!confirm('Supprimer ce compte utilisateur ?')) return;
+        async function promoteToAdmin(userId) {
+            if (!confirm('Passer cet utilisateur en admin ?')) return;
             const token = localStorage.getItem('authToken');
-            if (!token) return alert('Token manquant. Veuillez vous reconnecter.');
+            
             try {
-                const res = await fetch(`http://localhost:8000/users/${userId}`, {
-                    method: 'DELETE',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }
+                // Envoyer seulement la mise à jour du rôle
+                const res = await fetch(`http://localhost:8000/users/${encodeURIComponent(userId)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({
+                        role: 'admin'
+                    })
                 });
+                
                 if (res.ok) {
-                    const row = document.querySelector(`tr[data-user-id='${userId}']`);
-                    if (row && row.parentNode) row.parentNode.removeChild(row);
-                    if (!document.querySelector('#usersTable tr')) {
-                        document.getElementById('usersTable').innerHTML = '<tr><td colspan="4" class="muted">Aucun utilisateur à afficher.</td></tr>';
-                    }
+                    loadAdminData();
                 } else {
                     const data = await res.json().catch(() => ({}));
-                    alert(data.message || 'Suppression impossible');
+                    alert(data.message || 'Mise à jour impossible');
                 }
-            } catch (e) {
+            } catch (error) {
+                console.error('Erreur:', error);
                 alert('Erreur réseau');
             }
         }
 
-        // Bouton de rafraîchissement
-        document.addEventListener('DOMContentLoaded', function() {
-            const refreshBtn = document.getElementById('refreshUsers');
-            if (refreshBtn) refreshBtn.addEventListener('click', loadUsers);
-        });
+        function renderTrucks(users, trucks) {
+            const container = document.getElementById('adminTrucksContainer');
+            if (!Array.isArray(trucks) || trucks.length === 0) {
+                container.innerHTML = '<div class="muted">Aucun camion</div>';
+                return;
+            }
+            const usersById = new Map((users || []).map(u => [String(u.id), u]));
+            const html = trucks.map(truck => {
+                const u = usersById.get(String(truck.user));
+                const userName = u ? (u.username || u.name || 'Utilisateur') : 'Utilisateur';
+                const userEmail = u ? (u.email || 'N/A') : 'N/A';
+                const userRole = u ? (u.role || 'user') : 'user';
+                const stockItems = ['Burger','Pizza','Tacos','Salad','Soda'].map(name => {
+                    const s = (truck.stock || []).find(x => x.name === name);
+                    const q = s ? s.quantity : 0;
+                    return `<div class=\"stock-item\"><span class=\"stock-name\">${name}</span><span class=\"stock-quantity\">${q}</span></div>`;
+                }).join('');
+                
+
+                
+                return `
+                  <div class=\"truck-item\">
+                    <div class=\"truck-header\">
+                      <h3 class=\"truck-title\">Camion de ${userName}</h3>
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <span class=\"truck-status ${truck.spot ? 'status-parked' : 'status-free'}\">${truck.spot ? 'Garé' : 'Libre'}</span>
+                      </div>
+                    </div>
+                    <div class=\"truck-details\">
+                      <div class=\"detail-group\"><span class=\"detail-label\">Email</span><span class=\"detail-value\">${userEmail}</span></div>
+                      <div class=\"detail-group\"><span class=\"detail-label\">Revenus</span><span class=\"detail-value\">€${truck.revenue || 0}</span></div>
+                      <div class=\"detail-group\"><span class=\"detail-label\">Statut</span><span class=\"detail-value\">${truck.spot ? 'Garé' : 'Non garé'}</span></div>
+                    </div>
+                    <div class=\"stock-list\">
+                      <h4>Stock des Ingrédients</h4>
+                      <div class=\"stock-items\">${stockItems}</div>
+                    </div>
+                  </div>`;
+            }).join('');
+            container.innerHTML = `<div class=\"trucks-list\">${html}</div>`;
+        }
     </script>
     <script src="js/config.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/route-guard.js"></script>
     <script src="js/main.js"></script>
+
 </body>
 </html>

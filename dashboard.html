@@ -233,6 +233,47 @@
             font-weight: 600;
             color: #333;
         }
+
+        /* New styles for stock detail grid */
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stock-item {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .stock-icon {
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .stock-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .stock-quantity {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
     </style>
 </head>
 <body>
@@ -293,30 +334,37 @@
                     <div class="stat-number" id="monthlyRevenue">€0</div>
                     <div class="stat-label">Revenus Totaux</div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-number" id="totalDeliveries">0</div>
-                    <div class="stat-label">Livraisons Effectuées</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" id="totalStock">0</div>
-                    <div class="stat-label">Total du Stock</div>
+            </div>
+
+            <!-- Stock détaillé -->
+            <div class="dashboard-section" id="stockDetailSection" style="display: none;">
+                <h2 class="section-title">Détail du Stock</h2>
+                <div class="truck-info-grid">
+                    <div class="truck-info-card">
+                        <h3>Stock Burger</h3>
+                        <div class="truck-stock" id="burgerStock">0</div>
+                    </div>
+                    <div class="truck-info-card">
+                        <h3>Stock Pizza</h3>
+                        <div class="truck-stock" id="pizzaStock">0</div>
+                    </div>
+                    <div class="truck-info-card">
+                        <h3>Stock Tacos</h3>
+                        <div class="truck-stock" id="tacosStock">0</div>
+                    </div>
+                    <div class="truck-info-card">
+                        <h3>Stock Salad</h3>
+                        <div class="truck-stock" id="saladStock">0</div>
+                    </div>
+                    <div class="truck-info-card">
+                        <h3>Stock Soda</h3>
+                        <div class="truck-stock" id="sodaStock">0</div>
+                    </div>
                 </div>
             </div>
 
             <!-- Informations du Camion -->
-            <div class="dashboard-section" id="truckInfoSection" style="display: none;">
-                <h2 class="section-title">Informations de votre Camion</h2>
-                <div class="truck-info-grid">
-                    <div class="truck-info-card">
-                        <h3>Revenus Totaux</h3>
-                        <div class="truck-revenue" id="truckRevenue">€0</div>
-                    </div>
-                    <div class="truck-info-card">
-                        <h3>Stock Actuel</h3>
-                        <div class="truck-stock" id="truckStock">Chargement...</div>
-                    </div>
-                </div>
-            </div>
+            <!-- removed per user request -->
 
 
 
@@ -381,18 +429,25 @@
 
             // Charger les informations du camion
             await loadTruckInfo();
+            
+            // Rafraîchir automatiquement toutes les 20 secondes pour suivre le chiffre d'affaires en temps réel
+            setInterval(async () => {
+                console.log('Rafraîchissement automatique du dashboard...');
+                await loadTruckInfo();
+            }, 20000); // 20 secondes
         });
 
         // Fonction pour charger les informations du camion
         async function loadTruckInfo() {
             try {
-                const token = localStorage.getItem('token');
+                const token = localStorage.getItem('authToken');
                 if (!token) {
                     console.log('Aucun token trouvé');
                     return;
                 }
 
-                const response = await fetch('http://localhost:8000/trucks/my-stock', {
+                // Récupérer le stock
+                const stockResponse = await fetch('http://localhost:8000/trucks/my-stock', {
                     method: 'GET',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -400,17 +455,61 @@
                     }
                 });
 
-                if (response.ok) {
-                    const truck = await response.json();
-                    displayTruckInfo(truck);
-                    document.getElementById('truckInfoSection').style.display = 'block';
-                } else if (response.status === 404) {
+                // Récupérer le chiffre d'affaires
+                const revenueResponse = await fetch('http://localhost:8000/trucks/revenue', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('=== DEBUG INFO ===');
+                console.log('Stock response status:', stockResponse.status);
+                console.log('Revenue response status:', revenueResponse.status);
+                console.log('Stock response ok:', stockResponse.ok);
+                console.log('Revenue response ok:', revenueResponse.ok);
+
+                if (stockResponse.ok) {
+                    const stockData = await stockResponse.json();
+                    
+                    // Gérer le cas spécial où /revenue retourne 404 quand revenue = 0
+                    let revenue = 0;
+                    if (revenueResponse.ok) {
+                        revenue = await revenueResponse.json();
+                        console.log('Revenue récupéré avec succès:', revenue);
+                    } else if (revenueResponse.status === 404) {
+                        // Si 404, c'est probablement que revenue = 0 (bug du backend)
+                        console.log('Revenue endpoint retourne 404, probablement revenue = 0');
+                        revenue = 0;
+                    } else {
+                        console.error('Erreur avec l\'endpoint revenue:', revenueResponse.status);
+                        // Essayer de récupérer le message d'erreur
+                        try {
+                            const errorText = await revenueResponse.text();
+                            console.log('Message d\'erreur revenue:', errorText);
+                        } catch (e) {
+                            console.log('Impossible de lire le message d\'erreur');
+                        }
+                        revenue = 0;
+                    }
+                    
+                    // Combiner les données
+                    const truckData = {
+                        stock: stockData.stock || [],
+                        revenue: revenue
+                    };
+                    
+                    console.log('Truck data final:', truckData);
+                    displayTruckInfo(truckData);
+                    document.getElementById('stockDetailSection').style.display = 'block';
+                } else if (stockResponse.status === 404) {
                     console.log('Aucun camion trouvé pour cet utilisateur');
-                    document.getElementById('truckInfoSection').style.display = 'none';
+                    document.getElementById('stockDetailSection').style.display = 'none';
                     // Afficher un message dans les statistiques
                     showNoTruckMessage();
                 } else {
-                    console.error('Erreur lors de la récupération du camion');
+                    console.error('Erreur lors de la récupération du stock');
                 }
             } catch (error) {
                 console.error('Erreur lors du chargement des informations du camion:', error);
@@ -419,23 +518,48 @@
 
         // Fonction pour afficher les informations du camion
         function displayTruckInfo(truck) {
+            console.log('Affichage des informations du camion:', truck);
+            
             // Revenus
-            document.getElementById('truckRevenue').textContent = `€${truck.revenue || 0}`;
+            document.getElementById('monthlyRevenue').textContent = `€${truck.revenue || 0}`;
 
-            // Stock
-            const stockElement = document.getElementById('truckStock');
+            // Stock détaillé
             if (truck.stock && truck.stock.length > 0) {
-                const stockText = truck.stock
-                    .filter(item => item.quantity > 0)
-                    .map(item => `${item.name}: ${item.quantity}`)
-                    .join(', ');
-                stockElement.textContent = stockText || 'Aucun stock';
-            } else {
-                stockElement.textContent = 'Aucun stock';
-            }
+                console.log('Stock trouvé:', truck.stock);
+                
+                // Stock principal (Burger, Pizza)
+                const burgerStock = truck.stock.find(item => item.name === 'Burger')?.quantity || 0;
+                const pizzaStock = truck.stock.find(item => item.name === 'Pizza')?.quantity || 0;
+                
+                document.getElementById('burgerStock').textContent = burgerStock;
+                document.getElementById('pizzaStock').textContent = pizzaStock;
+                
+                // Stock détaillé (Tacos, Salad, Soda)
+                const tacosStock = truck.stock.find(item => item.name === 'Tacos')?.quantity || 0;
+                const saladStock = truck.stock.find(item => item.name === 'Salad')?.quantity || 0;
+                const sodaStock = truck.stock.find(item => item.name === 'Soda')?.quantity || 0;
+                
+                document.getElementById('tacosStock').textContent = tacosStock;
+                document.getElementById('saladStock').textContent = saladStock;
+                document.getElementById('sodaStock').textContent = sodaStock;
+                
+                // Mettre à jour les statistiques principales avec les vraies données
+                updateDashboardStats(truck);
 
-            // Mettre à jour les statistiques principales avec les vraies données
-            updateDashboardStats(truck);
+                // Afficher la section détaillée
+                document.getElementById('stockDetailSection').style.display = 'block';
+            } else {
+                console.log('Aucun stock trouvé');
+                // Aucun stock
+                document.getElementById('burgerStock').textContent = '0';
+                document.getElementById('pizzaStock').textContent = '0';
+                document.getElementById('tacosStock').textContent = '0';
+                document.getElementById('saladStock').textContent = '0';
+                document.getElementById('sodaStock').textContent = '0';
+                document.getElementById('stockDetailSection').style.display = 'none';
+                // Mettre à jour les statistiques principales avec les vraies données
+                updateDashboardStats(truck);
+            }
         }
 
         // Fonction pour mettre à jour les statistiques du dashboard
@@ -443,29 +567,23 @@
             // Nombre de camions (toujours 1 pour l'utilisateur connecté)
             document.getElementById('totalTrucks').textContent = '1';
 
-            // Revenus totaux du camion
+            // Revenus totaux du camion (chiffre d'affaires réel)
             document.getElementById('monthlyRevenue').textContent = `€${truck.revenue || 0}`;
 
-            // Calculer le nombre de livraisons basé sur les revenus (estimation)
-            const estimatedDeliveries = Math.floor((truck.revenue || 0) / 15); // Estimation: 15€ par livraison
-            document.getElementById('totalDeliveries').textContent = estimatedDeliveries;
-
-            // Calculer le total des stocks
-            let totalStock = 0;
-            if (truck.stock && truck.stock.length > 0) {
-                totalStock = truck.stock.reduce((sum, item) => sum + (item.quantity || 0), 0);
-            }
-
-            // Afficher le total des stocks
-            document.getElementById('totalStock').textContent = totalStock;
+            // Les stocks sont déjà mis à jour dans displayTruckInfo
+            // Pas besoin de calculer le total ici
         }
 
         // Fonction pour afficher un message quand l'utilisateur n'a pas de camion
         function showNoTruckMessage() {
             document.getElementById('totalTrucks').textContent = '0';
             document.getElementById('monthlyRevenue').textContent = '€0';
-            document.getElementById('totalDeliveries').textContent = '0';
-            document.getElementById('totalStock').textContent = '0';
+            document.getElementById('burgerStock').textContent = '0';
+            document.getElementById('pizzaStock').textContent = '0';
+            document.getElementById('tacosStock').textContent = '0';
+            document.getElementById('saladStock').textContent = '0';
+            document.getElementById('sodaStock').textContent = '0';
+            document.getElementById('stockDetailSection').style.display = 'none';
         }
     </script>
     <script src="js/route-guard.js"></script>
